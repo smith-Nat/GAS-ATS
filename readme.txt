@@ -54,17 +54,8 @@ algorithm_code/  ——  论文相关算法伪代码整理
 - 这些是 numpy 参考伪代码，不依赖 PyTorch，可直接运行自检测：
       python common.py
       python gas_ats.py
-      python vt_ats.py
-- 它们忠实呈现论文中的数学与逻辑，但“不是”完整训练脚本。
 - 接入真实训练需结合 PyTorch 训练循环，可参考项目 experience/ 下的：
       networks.py（创建自适应阈值 LIF 节点，含 VT-ATS 的 vt_err_mode / vt_sg_scale）
       sac.py（SpikingActor，SAC 损失与动作采样）
       run_vt_ablation_experiments.py（VT-ATS 消融实验调度）
       models/adaptive_lif.py（VTSAdaptiveLIFNode，vt_update 控制律实现）
-
-----------------------------------------------------------------------------
-三、重要说明（来源与保真度）
-----------------------------------------------------------------------------
-- GAS-ATS（gas_ats.py + common.py 相关部分）：
-      完整、逐式地抽取自本稿件 main_eng_neurocomputing.tex 第 3 节的公式，
-      可直接对照稿件 eq.12–25 与正文阅读。
